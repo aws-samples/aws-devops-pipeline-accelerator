@@ -33,20 +33,6 @@ data "aws_iam_policy_document" "kms_key_policy_doc" {
   }
 
   statement {
-    sid       = "Allow access for Key Administrators"
-    effect    = "Allow"
-    actions   = ["kms:*"]
-    resources = ["*"]
-
-    principals {
-      type = "AWS"
-      identifiers = [
-        var.codepipeline_role_arn
-      ]
-    }
-  }
-
-  statement {
     sid    = "Allow use of the key"
     effect = "Allow"
     actions = [

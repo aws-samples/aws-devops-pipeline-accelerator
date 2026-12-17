@@ -52,11 +52,8 @@ export class CustomInfraStack extends cdk.Stack {
       description: "security group for a web server",
     });
 
-    webserverSG.addIngressRule(
-      ec2.Peer.anyIpv4(),
-      ec2.Port.tcp(22),
-      "allow SSH access from anywhere"
-    );
+    // SSH (TCP 22) is intentionally not opened to the internet. Use SSM Session
+    // Manager, or add a rule restricted to a specific trusted CIDR if needed.
 
     webserverSG.addIngressRule(
       ec2.Peer.anyIpv4(),

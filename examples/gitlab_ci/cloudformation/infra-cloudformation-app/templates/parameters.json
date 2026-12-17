@@ -1,4 +1,4 @@
 [
-    "BucketName1=example-bucketname1",
-    "BucketName2=example-bucketname2"
+    "BucketName1=amzn-s3-demo-bucketname1",
+    "BucketName2=amzn-s3-demo-bucketname2"
 ]

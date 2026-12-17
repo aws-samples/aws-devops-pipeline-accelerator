@@ -1,6 +1,6 @@
 ARG DEBIAN_VERSION=bullseye-20220801-slim
 
-FROM debian:${DEBIAN_VERSION}
+FROM public.ecr.aws/docker/library/debian:${DEBIAN_VERSION}
 
 RUN apt-get update &&\
     apt-get upgrade -y &&\

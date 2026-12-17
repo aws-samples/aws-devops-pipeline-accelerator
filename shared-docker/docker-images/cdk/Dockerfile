@@ -1,7 +1,7 @@
 #!/bin/bash
 ARG VERSION=2.0.20230504.1
 
-FROM amazonlinux:$VERSION
+FROM public.ecr.aws/amazonlinux/amazonlinux:$VERSION
 RUN yum update -y &&\
     yum install -y curl &&\
     curl -fsSL https://rpm.nodesource.com/setup_16.x | bash - &&\

@@ -2,10 +2,10 @@ AWSTemplateFormatVersion: '2010-09-09'
 Parameters:
   BucketName1:
     Type: String
-    Default: "pipeline-accelerator-1"
+    Default: "amzn-s3-demo-pipeline-accelerator-1"
   BucketName2:
     Type: String
-    Default: "pipeline-accelerator-2"
+    Default: "amzn-s3-demo-pipeline-accelerator-2"
 Resources:
   DataStores:
     Type: AWS::CloudFormation::Stack

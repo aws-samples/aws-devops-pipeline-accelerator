@@ -108,7 +108,7 @@ resource "aws_iam_policy" "codepipeline_policy" {
       "Action": [
         "secretsmanager:GetSecretValue"
       ],
-      "Resource": "*"
+      "Resource": "arn:${data.aws_partition.current.partition}:secretsmanager:${data.aws_region.current.id}:${data.aws_caller_identity.current.account_id}:secret:*"
     },
     {
       "Effect": "Allow",
@@ -130,11 +130,21 @@ resource "aws_iam_policy" "codepipeline_policy" {
       "Resource": "arn:${data.aws_partition.current.partition}:logs:${data.aws_region.current.id}:${data.aws_caller_identity.current.account_id}:log-group:*"
     },
     {
+      "Effect": "Allow",
       "Action": [
-          "ecr:*"
+        "ecr:GetAuthorizationToken"
       ],
-      "Resource": "*",
-      "Effect": "Allow"
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:ListImages"
+      ],
+      "Resource": "arn:${data.aws_partition.current.partition}:ecr:${data.aws_region.current.id}:${data.aws_caller_identity.current.account_id}:repository/*"
     },
     {
       "Effect": "Allow",

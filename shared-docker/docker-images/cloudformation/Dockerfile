@@ -1,6 +1,6 @@
 ARG AL2VERSION=2.0.20230504.1
 
-FROM amazonlinux:${AL2VERSION}
+FROM public.ecr.aws/amazonlinux/amazonlinux:${AL2VERSION}
 RUN yum update -y &&\
     yum install -y git zip jq aws-cli gcc gcc-c++ make openssl-devel zlib-devel tar
 

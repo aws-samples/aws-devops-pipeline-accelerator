@@ -3,7 +3,7 @@
     "test_stage_required" : "true",
     "createinfra_stage_required": "true",
     "envType" : "cloudformation",
-    "cft_s3_bucket" : "pipeline-bucket",               
+    "cft_s3_bucket" : "amzn-s3-demo-pipeline-bucket",               
     "stack_name" : "aws-cft-poc",                    
     "account" : "************",                        
     "roleName" : "codestack-poc-cross-account-role",  

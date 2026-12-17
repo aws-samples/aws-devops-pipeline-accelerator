@@ -32,7 +32,7 @@ This is the main config file, where you can customize and enable/disable a stage
     "deploy_stage_required": "true",
     "postdeploy_stage_required": "true",
     "destroy_stage_required": "true",
-    "bucket":"tf-state-dpa",                # S3 bucket used for Terraform backend
+    "bucket":"amzn-s3-demo-tf-state",                # S3 bucket used for Terraform backend
     "key":"terraform_test.tfstate",         # S3 key to be used
     "region":"us-east-1",
     "use_lockfile":"true"                   # Enable S3 native state locking (Terraform >= v1.11.0)

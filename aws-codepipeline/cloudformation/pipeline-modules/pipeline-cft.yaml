@@ -23,6 +23,10 @@ Parameters:
     Type: String
     Description: email address to receive SNS notification
     Default: "email@amazon.com"
+  CrossAccountRoleArn:
+    Type: String
+    Description: ARN (wildcards allowed) of the cross-account role(s) CodeBuild may assume. Narrow this to the role named in config.json, e.g. arn:aws:iam::111122223333:role/codestack-poc-cross-account-role
+    Default: "arn:aws:iam::*:role/*"
 
 Resources:
   # CodeCommit repository
@@ -35,6 +39,7 @@ Resources:
   Topic:
     Type: AWS::SNS::Topic
     Properties:
+      KmsMasterKeyId: alias/aws/sns
       Subscription: 
         - Endpoint: !Ref SNSMailAddress
           Protocol: email
@@ -393,15 +398,25 @@ Resources:
                   - "logs:CreateLogGroup"
                   - "logs:CreateLogStream"
                   - "logs:PutLogEvents"
-                Resource: "*"
-              - Resource: "*"
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/*"
+                  - !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/codebuild/*:log-stream:*"
+              - Resource:
+                  - !Sub
+                    - "arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/${RepoName}"
+                    - RepoName: !Select [0, !Split [":", !Ref EcrDockerRepository]]
                 Effect: Allow
                 Action: 
                   - "ecr:GetDownloadUrlForLayer"
                   - "ecr:BatchGetImage"
+                  - "ecr:BatchCheckLayerAvailability"
                   - "ecr:ListImages"
-                  - "ecr:GetAuthorizationToken"
+              # ecr:GetAuthorizationToken does not support resource-level permissions.
               - Resource: "*"
+                Effect: Allow
+                Action: 
+                  - "ecr:GetAuthorizationToken"
+              - Resource: !Ref CrossAccountRoleArn
                 Effect: Allow
                 Action: 
                   - sts:AssumeRole

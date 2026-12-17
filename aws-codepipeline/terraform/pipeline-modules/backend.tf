@@ -4,7 +4,7 @@ run "terraform init" and then "terraform apply" */
 
 terraform {
   backend "s3" {
-    bucket         = "terraform-state-fg"
+    bucket         = "amzn-s3-demo-terraform-state"
     key            = "terraform.tfstate"
     region         = "us-east-1"
     use_lockfile = true
@@ -13,7 +13,7 @@ terraform {
 }
 
 # resource "aws_s3_bucket" "bucket" {
-#     bucket = "terraform-state-fg"
+#     bucket = "amzn-s3-demo-terraform-state"
 #       #checkov:skip=CKV_AWS_18:Ensure the S3 bucket has access logging enabled
 #       #checkov:skip=CKV2_AWS_61:Ensure that an S3 bucket has a lifecycle configuration
 #       #checkov:skip=CKV_AWS_145:Ensure that S3 buckets are encrypted with KMS by default

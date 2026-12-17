@@ -28,7 +28,7 @@ This is the main config file, where you can customize and enable/disable a stage
     "createinfra_stage_required": "true",
     "envType" : "cloudformation",
     "stage_required" : "true",
-    "cft_s3_bucket" : "pipeline-bucket",               #S3 bucket from the destination account to keep CFT templates
+    "cft_s3_bucket" : "amzn-s3-demo-pipeline-bucket",               #S3 bucket from the destination account to keep CFT templates
     "stack_name" : "aws-cft-poc",                      #CloudFormation stack name
     "account" : "************",                        #Destination AWS account to deploy stack
     "roleName" : "codestack-poc-cross-account-role",   #Cross account IAM role name
